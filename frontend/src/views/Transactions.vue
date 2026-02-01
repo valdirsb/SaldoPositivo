@@ -3,6 +3,9 @@ import { ref, onMounted, watch } from 'vue';
 import { useTransactionsStore } from '@/stores/transactionsStore';
 import { useAuthStore } from '@/stores/authStore';
 import type { Transaction, TransactionCreateData } from '@/types';
+import MobileHeader from '@/components/ui/MobileHeader.vue';
+import DesktopHeader from '@/components/ui/DesktopHeader.vue';
+import FloatingActionButton from '@/components/ui/FloatingActionButton.vue';
 import Modal from '@/components/ui/Modal.vue';
 import MonthSelector from '@/components/ui/MonthSelector.vue';
 import TransactionForm from '@/components/features/TransactionForm.vue';
@@ -90,29 +93,24 @@ const handleLogout = () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <header class="bg-white shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h1 class="text-2xl font-bold text-gray-900">Transações</h1>
-            <p class="text-sm text-gray-600 mt-1">
-              Olá, {{ authStore.user?.name }}!
-            </p>
-          </div>
-          <div class="flex gap-2">
-            <router-link to="/" class="btn btn-secondary">
-              Dashboard
-            </router-link>
-            <button class="btn btn-secondary" @click="handleLogout">
-              Sair
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
+  <div class="view-container">
+    <!-- Mobile Header -->
+    <div class="md:hidden">
+      <MobileHeader
+        title="Transações"
+        :subtitle="`${transactionsStore.transactions.length} transação(ões)`"
+      />
+    </div>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Desktop Header -->
+    <div class="hidden md:block">
+      <DesktopHeader
+        title="Transações"
+        :subtitle="`${transactionsStore.transactions.length} transação(ões) no período`"
+      />
+    </div>
+
+    <main class="main-content">
       <!-- Seletor de mês -->
       <MonthSelector v-model="selectedMonth" />
 
@@ -187,7 +185,8 @@ const handleLogout = () => {
         </div>
       </div>
 
-      <div class="flex justify-between items-center">
+      <!-- Desktop: Botão tradicional -->
+      <div class="hidden md:flex justify-between items-center">
         <div>
           <p class="text-gray-600">
             {{ transactionsStore.transactions.length }} transação(ões) no mês selecionado
@@ -197,6 +196,14 @@ const handleLogout = () => {
           + Nova Transação
         </button>
       </div>
+
+      <!-- Mobile: FAB -->
+      <FloatingActionButton
+        class="md:hidden"
+        icon="plus"
+        label="Nova Transação"
+        @click="openCreateModal"
+      />
 
       <TransactionList
         :transactions="transactionsStore.transactions"
@@ -223,3 +230,15 @@ const handleLogout = () => {
     </Modal>
   </div>
 </template>
+
+<style scoped>
+.view-container {
+  @apply min-h-screen bg-gray-50;
+}
+
+.main-content {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  @apply py-4 md:py-8 space-y-4 md:space-y-6;
+  @apply pb-20 md:pb-8; /* Espaço extra no mobile para o TabBar */
+}
+</style>

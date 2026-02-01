@@ -3,6 +3,8 @@ import { ref, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useTransactionsStore } from '@/stores/transactionsStore';
 import { useAuthStore } from '@/stores/authStore';
+import MobileHeader from '@/components/ui/MobileHeader.vue';
+import DesktopHeader from '@/components/ui/DesktopHeader.vue';
 import MonthSelector from '@/components/ui/MonthSelector.vue';
 import BalanceCard from '@/components/ui/BalanceCard.vue';
 import CategoryChart from '@/components/features/CategoryChart.vue';
@@ -48,29 +50,24 @@ const handleLogout = () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <header class="bg-white shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
-            <p class="text-sm text-gray-600 mt-1">
-              Olá, {{ authStore.user?.name }}!
-            </p>
-          </div>
-          <div class="flex gap-2">
-            <router-link to="/transactions" class="btn btn-primary">
-              Ver Transações
-            </router-link>
-            <button class="btn btn-secondary" @click="handleLogout">
-              Sair
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
+  <div class="view-container">
+    <!-- Mobile Header -->
+    <div class="md:hidden">
+      <MobileHeader
+        title="Dashboard"
+        :subtitle="`Olá, ${authStore.user?.name}!`"
+      />
+    </div>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Desktop Header -->
+    <div class="hidden md:block">
+      <DesktopHeader
+        title="Dashboard"
+        :subtitle="`Bem-vindo, ${authStore.user?.name}!`"
+      />
+    </div>
+
+    <main class="main-content">
       <!-- Seletor de mês -->
       <MonthSelector v-model="selectedMonth" />
 
@@ -225,3 +222,15 @@ const handleLogout = () => {
     </main>
   </div>
 </template>
+
+<style scoped>
+.view-container {
+  @apply min-h-screen bg-gray-50;
+}
+
+.main-content {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  @apply py-4 md:py-8 space-y-4 md:space-y-6;
+  @apply pb-20 md:pb-8; /* Espaço extra no mobile para o TabBar */
+}
+</style>

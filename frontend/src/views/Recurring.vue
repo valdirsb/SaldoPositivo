@@ -4,6 +4,9 @@ import { useRecurringStore } from '@/stores/recurringStore';
 import { useCategoriesStore } from '@/stores/categoriesStore';
 import { useAuthStore } from '@/stores/authStore';
 import type { RecurringTemplate, RecurringTemplateCreateData, RecurringFrequency, TransactionType } from '@/types';
+import MobileHeader from '@/components/ui/MobileHeader.vue';
+import DesktopHeader from '@/components/ui/DesktopHeader.vue';
+import FloatingActionButton from '@/components/ui/FloatingActionButton.vue';
 import Modal from '@/components/ui/Modal.vue';
 
 const recurringStore = useRecurringStore();
@@ -162,33 +165,26 @@ const handleLogout = () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <header class="bg-white shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h1 class="text-2xl font-bold text-gray-900">Transações Recorrentes</h1>
-            <p class="text-sm text-gray-600 mt-1">
-              Gerencie suas despesas e receitas fixas
-            </p>
-          </div>
-          <div class="flex gap-2">
-            <router-link to="/" class="btn btn-secondary">
-              Dashboard
-            </router-link>
-            <router-link to="/transactions" class="btn btn-secondary">
-              Transações
-            </router-link>
-            <button class="btn btn-secondary" @click="handleLogout">
-              Sair
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
+  <div class="view-container">
+    <!-- Mobile Header -->
+    <div class="md:hidden">
+      <MobileHeader
+        title="Fixas"
+        :subtitle="`${recurringStore.templates.length} template(s)`"
+      />
+    </div>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="mb-6 flex justify-between items-center">
+    <!-- Desktop Header -->
+    <div class="hidden md:block">
+      <DesktopHeader
+        title="Transações Fixas"
+        :subtitle="`${recurringStore.templates.length} template(s) cadastrado(s)`"
+      />
+    </div>
+
+    <main class="main-content">
+      <!-- Desktop: Botão tradicional -->
+      <div class="hidden md:flex mb-6 justify-between items-center">
         <p class="text-gray-600">
           {{ recurringStore.templates.length }} template(s) criado(s)
         </p>
@@ -196,6 +192,14 @@ const handleLogout = () => {
           + Novo Template
         </button>
       </div>
+
+      <!-- Mobile: FAB -->
+      <FloatingActionButton
+        class="md:hidden"
+        icon="plus"
+        label="Novo Template"
+        @click="openCreateModal"
+      />
 
       <div v-if="recurringStore.loading" class="text-center py-8 text-gray-500">
         Carregando...
@@ -211,12 +215,14 @@ const handleLogout = () => {
           :key="template.id"
           class="bg-white rounded-lg shadow p-4"
         >
-          <div class="flex items-center justify-between">
-            <div class="flex-1">
-              <div class="flex items-center gap-2 mb-2">
+          <!-- Layout Mobile: Coluna -->
+          <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div class="flex-1 min-w-0">
+              <!-- Badges com wrap -->
+              <div class="flex flex-wrap items-center gap-2 mb-2">
                 <span
                   :class="[
-                    'text-sm font-medium px-2 py-1 rounded',
+                    'text-xs md:text-sm font-medium px-2 py-1 rounded whitespace-nowrap',
                     template.type === 'income'
                       ? 'bg-success-500 text-white'
                       : 'bg-danger-500 text-white',
@@ -224,12 +230,12 @@ const handleLogout = () => {
                 >
                   {{ template.type === 'income' ? 'Receita' : 'Despesa' }}
                 </span>
-                <span class="text-sm bg-gray-100 text-gray-700 px-2 py-1 rounded">
+                <span class="text-xs md:text-sm bg-gray-100 text-gray-700 px-2 py-1 rounded whitespace-nowrap">
                   {{ frequencyLabels[template.frequency] }}
                 </span>
                 <button
                   :class="[
-                    'text-xs px-2 py-1 rounded',
+                    'text-xs px-2 py-1 rounded whitespace-nowrap',
                     template.is_active
                       ? 'bg-success-100 text-success-700'
                       : 'bg-gray-100 text-gray-700',
@@ -239,36 +245,49 @@ const handleLogout = () => {
                   {{ template.is_active ? 'Ativo' : 'Inativo' }}
                 </button>
               </div>
-              <p class="font-medium text-gray-900">{{ template.description }}</p>
-              <p class="text-sm text-gray-600 mt-1">
-                <span v-if="template.frequency === 'monthly' && template.day_of_month">
-                  Dia {{ template.day_of_month }} de cada mês •
+
+              <!-- Descrição com truncate -->
+              <p class="font-medium text-gray-900 truncate mb-1">{{ template.description }}</p>
+
+              <!-- Datas com break em mobile -->
+              <p class="text-xs md:text-sm text-gray-600">
+                <span v-if="template.frequency === 'monthly' && template.day_of_month" class="block md:inline">
+                  Dia {{ template.day_of_month }} de cada mês
                 </span>
-                Início: {{ new Date(template.start_date).toLocaleDateString('pt-BR') }}
+                <span v-if="template.frequency === 'monthly' && template.day_of_month" class="hidden md:inline"> • </span>
+                <span class="block md:inline">
+                  Início: {{ new Date(template.start_date).toLocaleDateString('pt-BR') }}
+                </span>
                 <span v-if="template.end_date">
-                  • Fim: {{ new Date(template.end_date).toLocaleDateString('pt-BR') }}
+                  <span class="hidden md:inline"> • </span>
+                  <span class="block md:inline">
+                    Fim: {{ new Date(template.end_date).toLocaleDateString('pt-BR') }}
+                  </span>
                 </span>
               </p>
             </div>
 
-            <div class="flex items-center gap-4">
+            <!-- Valor e Ações: Em linha no mobile, separados no desktop -->
+            <div class="flex items-center justify-between md:gap-4">
               <span
                 :class="[
-                  'text-xl font-bold',
+                  'text-lg md:text-xl font-bold shrink-0',
                   template.type === 'income' ? 'text-success-600' : 'text-danger-600',
                 ]"
               >
                 {{ formatCurrency(template.amount) }}
               </span>
 
-              <div class="flex gap-2">
+              <!-- Botões de ação -->
+              <div class="flex gap-1 md:gap-2 shrink-0">
                 <button
                   v-if="template.is_active"
-                  class="p-2 text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
+                  class="p-1.5 md:p-2 text-primary-600 hover:bg-primary-50 rounded-lg transition-colors touch-manipulation"
                   @click="handleGenerate(template.id)"
                   title="Gerar transação única"
+                  aria-label="Gerar transação única"
                 >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -279,11 +298,12 @@ const handleLogout = () => {
                 </button>
                 <button
                   v-if="template.is_active"
-                  class="p-2 text-success-600 hover:bg-success-50 rounded-lg transition-colors"
+                  class="p-1.5 md:p-2 text-success-600 hover:bg-success-50 rounded-lg transition-colors touch-manipulation"
                   @click="handleGenerateFuture(template.id)"
                   title="Gerar transações futuras"
+                  aria-label="Gerar transações futuras"
                 >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -293,11 +313,12 @@ const handleLogout = () => {
                   </svg>
                 </button>
                 <button
-                  class="p-2 text-gray-600 hover:bg-gray-50 rounded-lg transition-colors"
+                  class="p-1.5 md:p-2 text-gray-600 hover:bg-gray-50 rounded-lg transition-colors touch-manipulation"
                   @click="openEditModal(template)"
                   title="Editar"
+                  aria-label="Editar template"
                 >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -307,11 +328,12 @@ const handleLogout = () => {
                   </svg>
                 </button>
                 <button
-                  class="p-2 text-danger-600 hover:bg-danger-50 rounded-lg transition-colors"
+                  class="p-1.5 md:p-2 text-danger-600 hover:bg-danger-50 rounded-lg transition-colors touch-manipulation"
                   @click="handleDelete(template.id)"
                   title="Excluir"
+                  aria-label="Excluir template"
                 >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -464,3 +486,34 @@ const handleLogout = () => {
     </Modal>
   </div>
 </template>
+
+<style scoped>
+.view-container {
+  @apply min-h-screen bg-gray-50;
+}
+
+.main-content {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  @apply py-4 md:py-8;
+  @apply pb-20 md:pb-8; /* Espaço extra no mobile para o TabBar */
+}
+
+/* Previne overflow nos cards mobile */
+@media (max-width: 768px) {
+  .bg-white.rounded-lg.shadow {
+    @apply overflow-hidden;
+  }
+
+  /* Garante que textos longos quebrem */
+  .font-medium.text-gray-900 {
+    @apply break-words;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  /* Garante que badges não quebrem linha individualmente */
+  .whitespace-nowrap {
+    flex-shrink: 0;
+  }
+}
+</style>

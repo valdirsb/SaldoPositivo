@@ -31,6 +31,36 @@ Sistema web completo para controle financeiro pessoal, permitindo gerenciar rece
 - ✅ **Filtros**: Visualização por período
 - ✅ **Resumos**: Totais de receitas, despesas e saldo
 - ✅ **Gráficos**: Visualização por categoria
+- ✅ **Interface Mobile**: Tab Bar nativo, FAB e otimizações touch
+
+## 📱 Interface Mobile
+
+A aplicação foi otimizada para oferecer uma experiência **mobile nativa**:
+
+- **Tab Bar Inferior**: Navegação rápida entre Dashboard, Transações e Fixas
+- **Floating Action Button (FAB)**: Acesso rápido a ações principais
+- **Header Simplificado**: Layout otimizado para telas pequenas
+- **Gestos Touch**: Animações e feedback visual
+- **Safe Area**: Suporte a dispositivos com notch (iPhone X+)
+- **PWA Ready**: Meta tags para adicionar à tela inicial
+
+Para mais detalhes, veja:
+- 📖 [Guia Completo Mobile UI](MOBILE_UI_GUIDE.md)
+- 📝 [Resumo da Implementação](MOBILE_IMPLEMENTATION_SUMMARY.md)
+
+## 💻 Interface Desktop
+
+O header desktop foi redesenhado com visual moderno e profissional:
+
+- **Gradiente Elegante**: Design premium com degradê azul/índigo
+- **Breadcrumb Visual**: Navegação hierárquica com ícones
+- **Navegação Rápida**: Acesso direto a todas as seções
+- **Avatar Personalizado**: Iniciais do usuário com dropdown
+- **Menu Contextual**: Informações do usuário e logout
+- **Sticky Header**: Fixo durante scroll para fácil acesso
+
+Para mais detalhes, veja:
+- 💻 [Melhorias do Header Desktop](DESKTOP_HEADER_IMPROVEMENTS.md)
 
 ## 📋 Pré-requisitos
 

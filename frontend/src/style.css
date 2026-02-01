@@ -6,8 +6,31 @@
   * {
     @apply border-gray-200;
   }
+
+  html {
+    /* Smooth scrolling */
+    scroll-behavior: smooth;
+    /* Melhor touch response em iOS */
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply bg-gray-50 text-gray-900;
+    /* Previne zoom em inputs no iOS */
+    -webkit-text-size-adjust: 100%;
+    /* Melhor rendering de fontes */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Touch scroll suave no iOS */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Safe area para dispositivos com notch (iPhone X+) */
+  @supports (padding-top: env(safe-area-inset-top)) {
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
   }
 }
 
@@ -42,5 +65,49 @@
 
   .label {
     @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+
+  /* Mobile optimizations */
+  @media (max-width: 768px) {
+    .btn {
+      @apply px-3 py-2.5 text-sm;
+      /* Maior área de toque no mobile */
+      min-height: 44px;
+    }
+
+    .input {
+      @apply py-3 text-base;
+      /* Previne zoom no iOS quando focus */
+      font-size: 16px;
+    }
+
+    .card {
+      @apply p-4 rounded-xl;
+    }
+  }
+}
+
+@layer utilities {
+  /* Utilitários para mobile */
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  .tap-highlight-transparent {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Scroll suave em iOS */
+  .overflow-y-scroll-ios {
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Previne seleção de texto (útil em botões) */
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
   }
 }
