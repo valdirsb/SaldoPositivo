@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { RouterView, useRoute } from 'vue-router';
 import ToastContainer from './components/ui/ToastContainer.vue';
 import TabBar from './components/ui/TabBar.vue';
+import PWAPrompt from './components/ui/PWAPrompt.vue';
 
 const route = useRoute();
 
@@ -22,6 +23,7 @@ const showTabBar = computed(() => {
 
     <ToastContainer />
     <TabBar v-if="showTabBar" />
+    <PWAPrompt />
   </div>
 </template>
 

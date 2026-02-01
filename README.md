@@ -32,6 +32,7 @@ Sistema web completo para controle financeiro pessoal, permitindo gerenciar rece
 - ✅ **Resumos**: Totais de receitas, despesas e saldo
 - ✅ **Gráficos**: Visualização por categoria
 - ✅ **Interface Mobile**: Tab Bar nativo, FAB e otimizações touch
+- ✅ **PWA**: Instalável, funciona offline e atualização automática
 
 ## 📱 Interface Mobile
 
@@ -47,6 +48,20 @@ A aplicação foi otimizada para oferecer uma experiência **mobile nativa**:
 Para mais detalhes, veja:
 - 📖 [Guia Completo Mobile UI](MOBILE_UI_GUIDE.md)
 - 📝 [Resumo da Implementação](MOBILE_IMPLEMENTATION_SUMMARY.md)
+
+## 📱 PWA (Progressive Web App)
+
+A aplicação é uma **PWA completa** com:
+
+- **Instalável**: Adicione à tela inicial como um app nativo
+- **Offline First**: Funciona sem conexão com internet
+- **Atualizações automáticas**: Sempre na última versão
+- **Cache inteligente**: Assets e APIs cacheados para performance
+- **Notificações**: Sistema de notificações para instalação e atualizações
+- **Multiplataforma**: Android, iOS, Windows, Mac, Linux
+
+Para mais detalhes, veja:
+- 📱 [Guia Completo PWA](PWA_GUIDE.md)
 
 ## 💻 Interface Desktop
 
@@ -377,10 +392,11 @@ npm run format   # Formatar código com Prettier
 ### Frontend
 
 ```bash
-npm run dev      # Executar em desenvolvimento
-npm run build    # Build para produção
-npm run preview  # Preview da build
-npm run lint     # Verificar código
+npm run dev             # Executar em desenvolvimento
+npm run build           # Build para produção
+npm run preview         # Preview da build
+npm run lint            # Verificar código
+npm run generate:icons  # Gerar ícones PWA
 ```
 
 ## 🚀 Deploy
