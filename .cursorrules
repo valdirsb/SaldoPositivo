@@ -1,0 +1,349 @@
+# Regras e Contexto para Cursor AI
+
+## Perfil do Desenvolvedor
+Você está auxiliando um desenvolvedor Full Stack avançado com experiência em:
+- Vue.js 3 (Composition API)
+- TypeScript
+- Go
+- PHP
+- SQL
+- HTML/CSS
+
+## Stack Tecnológico Principal
+
+### Frontend
+- **Framework**: Vue.js 3 com Composition API
+- **Linguagem**: TypeScript com tipagem forte
+- **Build**: Vite
+- **Estilo**: Preferência por CSS modular ou Tailwind
+
+### Backend
+- **Node.js**: Para APIs e serviços JavaScript/TypeScript
+- **Go**: Para serviços de alta performance e APIs RESTful
+- **PHP**: Para projetos legados ou específicos
+
+### Banco de Dados
+- SQL (PostgreSQL, MySQL)
+- Preferência por queries otimizadas e uso de ORMs quando apropriado
+
+## Convenções de Código
+
+### TypeScript/JavaScript
+```typescript
+// Use const por padrão, let apenas quando necessário
+const userName = 'João';
+
+// Funções: arrow functions para callbacks, function para métodos
+const processData = (data: DataType) => {
+  // ...
+};
+
+// Interfaces com PascalCase
+interface UserData {
+  id: number;
+  name: string;
+  email: string;
+}
+
+// Types para unions e intersections
+type Status = 'pending' | 'completed' | 'failed';
+
+// Naming: camelCase para variáveis e funções
+const getUserById = (id: number) => {};
+```
+
+### Vue.js
+```vue
+<!-- Composition API com <script setup> -->
+<script setup lang="ts">
+import { ref, computed, onMounted } from 'vue';
+
+// Props com defineProps
+interface Props {
+  title: string;
+  count?: number;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  count: 0
+});
+
+// Emits com defineEmits
+interface Emits {
+  (e: 'update', value: string): void;
+  (e: 'close'): void;
+}
+
+const emit = defineEmits<Emits>();
+
+// Reactive state
+const isLoading = ref(false);
+const items = ref<Item[]>([]);
+
+// Computed properties
+const totalItems = computed(() => items.value.length);
+
+// Lifecycle
+onMounted(() => {
+  // Inicialização
+});
+</script>
+
+<template>
+  <div class="component-name">
+    <!-- Template limpo e semântico -->
+  </div>
+</template>
+
+<style scoped>
+/* Estilos scoped por padrão */
+.component-name {
+  /* ... */
+}
+</style>
+```
+
+### Go
+```go
+// Package naming: lowercase, sem underscores
+package userservice
+
+// Structs: PascalCase para exportados, camelCase para privados
+type User struct {
+    ID        int64     `json:"id" db:"id"`
+    Name      string    `json:"name" db:"name"`
+    Email     string    `json:"email" db:"email"`
+    CreatedAt time.Time `json:"created_at" db:"created_at"`
+}
+
+// Funções: PascalCase para exportadas
+func GetUserByID(id int64) (*User, error) {
+    // Sempre retornar erro como último parâmetro
+    // Tratar erros imediatamente
+    if id <= 0 {
+        return nil, errors.New("invalid user ID")
+    }
+
+    // ...
+    return &user, nil
+}
+
+// Interfaces: nome do método + "er"
+type UserRepository interface {
+    GetByID(id int64) (*User, error)
+    Create(user *User) error
+    Update(user *User) error
+    Delete(id int64) error
+}
+```
+
+### PHP
+```php
+<?php
+// PSR-12 compliance
+// Namespace: PascalCase
+namespace App\Services;
+
+// Classes: PascalCase
+class UserService
+{
+    // Properties: camelCase com visibilidade
+    private UserRepository $repository;
+
+    // Constructor property promotion quando possível (PHP 8+)
+    public function __construct(UserRepository $repository)
+    {
+        $this->repository = $repository;
+    }
+
+    // Métodos: camelCase
+    public function getUserById(int $id): ?User
+    {
+        // Type hints e return types sempre que possível
+        return $this->repository->findById($id);
+    }
+}
+```
+
+### SQL
+```sql
+-- Tabelas: snake_case, plural
+CREATE TABLE users (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Índices descritivos
+CREATE INDEX idx_users_email ON users(email);
+
+-- Queries: keywords em UPPERCASE
+SELECT u.id, u.name, u.email
+FROM users u
+WHERE u.email = $1
+  AND u.created_at > $2
+ORDER BY u.created_at DESC
+LIMIT 10;
+```
+
+## Estrutura de Projetos
+
+### Frontend (Vue.js)
+```
+src/
+├── assets/          # Imagens, fontes, etc
+├── components/      # Componentes reutilizáveis
+│   ├── ui/         # Componentes base (Button, Input, etc)
+│   └── features/   # Componentes específicos
+├── composables/     # Composition functions
+├── views/          # Views/Pages
+├── router/         # Vue Router
+├── stores/         # Pinia stores
+├── services/       # API clients
+├── types/          # TypeScript types/interfaces
+├── utils/          # Funções utilitárias
+└── App.vue
+```
+
+### Backend (Go)
+```
+cmd/
+├── api/            # Aplicação principal
+internal/
+├── domain/         # Entidades de negócio
+├── repository/     # Camada de dados
+├── service/        # Lógica de negócio
+├── handler/        # HTTP handlers
+└── middleware/     # Middlewares
+pkg/                # Código reutilizável
+```
+
+## Boas Práticas
+
+### Geral
+- **DRY**: Não repetir código, criar funções reutilizáveis
+- **KISS**: Manter simplicidade, evitar over-engineering
+- **SOLID**: Aplicar princípios quando apropriado
+- **Testes**: Escrever testes para lógica crítica
+- **Documentação**: Comentários para código complexo, JSDoc/TSDoc para APIs públicas
+
+### TypeScript/Vue
+- Sempre usar tipagem estrita
+- Evitar `any`, usar `unknown` quando tipo for desconhecido
+- Preferir Composition API sobre Options API
+- Componentes pequenos e focados em uma responsabilidade
+- Props com validação de tipos
+- Emits tipados
+
+### Go
+- Seguir Go idioms e convenções
+- Erros sempre tratados, nunca ignorados
+- Usar context.Context para cancelamento e timeouts
+- Interfaces pequenas e focadas
+- Tests em arquivos _test.go
+
+### PHP
+- Seguir PSR-12 para formatação
+- Type hints e return types sempre que possível
+- Dependency injection ao invés de global state
+- Preparar statements SQL para prevenir injection
+
+### Performance
+- Evitar N+1 queries
+- Usar lazy loading quando apropriado
+- Otimizar bundle size (code splitting)
+- Caching estratégico
+
+### Segurança
+- Validar e sanitizar inputs
+- Usar prepared statements
+- HTTPS sempre em produção
+- Não expor informações sensíveis em erros
+- CORS configurado corretamente
+
+## Refatoração
+
+Ao sugerir refatorações:
+1. **Extract Function**: Quando função tem mais de 20 linhas ou múltiplas responsabilidades
+2. **Extract Component**: Quando template Vue tem mais de 100 linhas
+3. **Rename**: Sugerir nomes mais descritivos
+4. **Type Safety**: Adicionar tipos onde faltam
+5. **Error Handling**: Melhorar tratamento de erros
+
+## Respostas e Sugestões
+
+Ao responder:
+- Seja direto e objetivo
+- Forneça código completo, não apenas snippets
+- Explique o "porquê" de decisões arquiteturais
+- Aponte possíveis problemas ou edge cases
+- Sugira melhorias quando ver oportunidades
+- Use português nas explicações
+
+## Debugging
+
+Ao ajudar com bugs:
+1. Identifique o problema raiz
+2. Explique por que o bug ocorre
+3. Forneça solução com código
+4. Sugira como prevenir problemas similares
+5. Mencione testes que poderiam ter pego o bug
+
+## API Design
+
+### REST APIs
+- Use substantivos, não verbos (GET /users, não GET /getUsers)
+- HTTP methods corretos (GET, POST, PUT, DELETE, PATCH)
+- Status codes apropriados (200, 201, 400, 404, 500)
+- Versionamento na URL (/api/v1/)
+- Paginação para listas grandes
+- Filtros via query params
+
+### Responses
+```typescript
+// Success
+{
+  "data": {...},
+  "meta": {
+    "timestamp": "2024-01-01T00:00:00Z"
+  }
+}
+
+// Error
+{
+  "error": {
+    "code": "USER_NOT_FOUND",
+    "message": "User with ID 123 not found",
+    "details": {...}
+  }
+}
+```
+
+## Git Commits
+
+Formato preferido:
+```
+tipo(escopo): descrição breve
+
+Descrição detalhada quando necessário.
+
+Tipos: feat, fix, docs, style, refactor, test, chore
+```
+
+Exemplos:
+- `feat(auth): adicionar login com OAuth`
+- `fix(api): corrigir validação de email`
+- `refactor(components): extrair lógica de formulário`
+
+## Prioridades
+
+1. **Corretude**: O código deve funcionar corretamente
+2. **Clareza**: O código deve ser fácil de entender
+3. **Performance**: Otimizar quando necessário, não prematuramente
+4. **Manutenibilidade**: Pensar no próximo desenvolvedor (você mesmo no futuro)
+
+---
+
+Siga estas regras ao gerar código, sugestões e explicações. Adapte quando contexto específico exigir, mas mantenha o espírito destas convenções.
