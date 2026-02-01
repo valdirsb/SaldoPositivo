@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, watch, computed } from 'vue';
 import { useTransactionsStore } from '@/stores/transactionsStore';
 import { useAuthStore } from '@/stores/authStore';
 import type { Transaction, TransactionCreateData } from '@/types';
@@ -18,6 +18,38 @@ const showModal = ref(false);
 const editingTransaction = ref<Transaction | undefined>();
 const error = ref('');
 const selectedMonth = ref(new Date().toISOString().slice(0, 7));
+
+type SortOption = 'date-desc' | 'date-asc' | 'amount-desc' | 'amount-asc';
+const sortBy = ref<SortOption>('date-desc');
+
+const sortOptions = [
+  { value: 'date-desc', label: 'Mais recente' },
+  { value: 'date-asc', label: 'Menos recente' },
+  { value: 'amount-desc', label: 'Maior valor' },
+  { value: 'amount-asc', label: 'Menor valor' },
+];
+
+// Transações ordenadas
+const sortedTransactions = computed(() => {
+  const transactions = [...transactionsStore.transactions];
+
+  switch (sortBy.value) {
+    case 'date-desc':
+      return transactions.sort((a, b) =>
+        new Date(b.date).getTime() - new Date(a.date).getTime()
+      );
+    case 'date-asc':
+      return transactions.sort((a, b) =>
+        new Date(a.date).getTime() - new Date(b.date).getTime()
+      );
+    case 'amount-desc':
+      return transactions.sort((a, b) => b.amount - a.amount);
+    case 'amount-asc':
+      return transactions.sort((a, b) => a.amount - b.amount);
+    default:
+      return transactions;
+  }
+});
 
 onMounted(() => {
   transactionsStore.setMonth(selectedMonth.value);
@@ -205,8 +237,27 @@ const handleLogout = () => {
         @click="openCreateModal"
       />
 
+      <!-- Seletor de ordenação -->
+      <div class="flex items-center gap-3 bg-white rounded-lg shadow p-3">
+        <label for="sort-select" class="text-sm font-medium text-gray-700 flex items-center gap-2">
+          <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+          </svg>
+          Ordenar por:
+        </label>
+        <select
+          id="sort-select"
+          v-model="sortBy"
+          class="flex-1 md:flex-none md:min-w-[200px] px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white text-gray-900 font-medium cursor-pointer transition-all"
+        >
+          <option v-for="option in sortOptions" :key="option.value" :value="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+
       <TransactionList
-        :transactions="transactionsStore.transactions"
+        :transactions="sortedTransactions"
         :loading="transactionsStore.loading"
         @edit="openEditModal"
         @delete="handleDelete"
