@@ -24,13 +24,13 @@ mysql -u root -p < database/setup.sql
 
 ```bash
 # 1. Criar o banco
-mysql -u root -p -e "CREATE DATABASE plano_despesas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p -e "CREATE DATABASE saldopositivo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 # 2. Executar migrations em ordem
-mysql -u root -p plano_despesas < database/migrations/001_create_users.sql
-mysql -u root -p plano_despesas < database/migrations/002_create_categories.sql
-mysql -u root -p plano_despesas < database/migrations/003_create_transactions.sql
-mysql -u root -p plano_despesas < database/migrations/004_create_recurring_templates.sql
+mysql -u root -p saldopositivo < database/migrations/001_create_users.sql
+mysql -u root -p saldopositivo < database/migrations/002_create_categories.sql
+mysql -u root -p saldopositivo < database/migrations/003_create_transactions.sql
+mysql -u root -p saldopositivo < database/migrations/004_create_recurring_templates.sql
 ```
 
 ## Migrations
@@ -50,7 +50,7 @@ O arquivo `seeds/default_categories.sql` serve como referência.
 ## Verificar Setup
 
 ```sql
-USE plano_despesas;
+USE saldopositivo;
 SHOW TABLES;
 DESCRIBE users;
 DESCRIBE categories;
@@ -61,7 +61,7 @@ DESCRIBE recurring_templates;
 ## Reset do Banco (CUIDADO)
 
 ```bash
-mysql -u root -p -e "DROP DATABASE IF EXISTS plano_despesas;"
+mysql -u root -p -e "DROP DATABASE IF EXISTS saldopositivo;"
 mysql -u root -p < database/setup.sql
 ```
 
@@ -69,8 +69,8 @@ mysql -u root -p < database/setup.sql
 
 ```bash
 # Criar backup
-mysqldump -u root -p plano_despesas > backup_$(date +%Y%m%d).sql
+mysqldump -u root -p saldopositivo > backup_$(date +%Y%m%d).sql
 
 # Restaurar backup
-mysql -u root -p plano_despesas < backup_20260131.sql
+mysql -u root -p saldopositivo < backup_20260131.sql
 ```

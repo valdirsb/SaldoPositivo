@@ -1,0 +1,28 @@
+<svg width="400" height="120" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo horizontal com texto -->
+  <defs>
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Icon Circle -->
+  <circle cx="60" cy="60" r="50" fill="url(#iconGradient)" />
+
+  <!-- Plus Symbol -->
+  <g transform="translate(60, 60)">
+    <rect x="-5" y="-25" width="10" height="50" rx="5" fill="#10B981" />
+    <rect x="-25" y="-5" width="50" height="10" rx="5" fill="#10B981" />
+  </g>
+
+  <!-- Text "SaldoPositivo" -->
+  <text x="130" y="55" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#1F2937">
+    Saldo<tspan fill="#10B981">Positivo</tspan>
+  </text>
+
+  <!-- Tagline -->
+  <text x="130" y="80" font-family="Arial, sans-serif" font-size="14" fill="#6B7280">
+    Mantenha suas finanças sempre no azul
+  </text>
+</svg>

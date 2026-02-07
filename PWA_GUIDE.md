@@ -1,4 +1,4 @@
-# Guia PWA - Plano de Despesas
+# Guia PWA - SaldoPositivo
 
 ## 📱 O que é PWA?
 
@@ -47,7 +47,7 @@ Progressive Web App (PWA) é uma aplicação web que oferece uma experiência si
 ### Desktop (Chrome/Edge)
 1. Abra o app no navegador
 2. Clique no ícone de instalação (⊕) na barra de endereços
-3. Ou vá em Menu → "Instalar Plano de Despesas"
+3. Ou vá em Menu → "Instalar SaldoPositivo"
 4. O app será adicionado às suas aplicações
 
 ## 🔧 Desenvolvimento
@@ -269,7 +269,7 @@ server {
     }
 
     location / {
-        root /var/www/plano-despesas;
+        root /var/www/saldopositivo;
         try_files $uri $uri/ /index.html;
     }
 }

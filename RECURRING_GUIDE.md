@@ -102,7 +102,7 @@ Para recorrências mensais, o sistema:
 Execute a migration para adicionar o campo `day_of_month`:
 
 ```bash
-mysql -u root -p plano_despesas < database/migrations/005_add_day_of_month_to_recurring.sql
+mysql -u root -p saldopositivo < database/migrations/005_add_day_of_month_to_recurring.sql
 ```
 
 ## API Endpoints

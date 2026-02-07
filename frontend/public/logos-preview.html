@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview dos Logos - SaldoPositivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .logo-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-card h2 {
+            color: #1F2937;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .logo-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            background: #F9FAFB;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+
+        .logo-preview img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .logo-info {
+            background: #F3F4F6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .logo-info p {
+            color: #4B5563;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-info p strong {
+            color: #1F2937;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .horizontal-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .horizontal-section h2 {
+            color: #1F2937;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .backgrounds {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .bg-preview {
+            padding: 30px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bg-light {
+            background: #F9FAFB;
+            border: 2px solid #E5E7EB;
+        }
+
+        .bg-dark {
+            background: #1F2937;
+        }
+
+        .bg-color {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .color-palette {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .color-palette h2 {
+            color: #1F2937;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .colors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .color-box {
+            text-align: center;
+        }
+
+        .color-sample {
+            height: 100px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-name {
+            font-weight: 600;
+            color: #1F2937;
+            margin-bottom: 5px;
+        }
+
+        .color-code {
+            font-family: monospace;
+            color: #6B7280;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 SaldoPositivo - Preview dos Logos</h1>
+        <p class="subtitle">Todas as variações criadas para sua aplicação</p>
+
+        <div class="grid">
+            <!-- Logo Principal -->
+            <div class="logo-card">
+                <h2>Logo Principal</h2>
+                <div class="logo-preview">
+                    <img src="/logo-principal.svg" alt="Logo Principal" width="200">
+                </div>
+                <div class="logo-info">
+                    <p><strong>Tamanho:</strong> 200x200px</p>
+                    <p><strong>Estilo:</strong> Moderno com gradiente</p>
+                    <p><strong>Uso:</strong> Tela inicial, splash screen</p>
+                </div>
+                <a href="/logo-principal.svg" download class="download-btn">⬇️ Download SVG</a>
+            </div>
+
+            <!-- Logo Simples -->
+            <div class="logo-card">
+                <h2>Logo Simples</h2>
+                <div class="logo-preview">
+                    <img src="/logo-simples.svg" alt="Logo Simples" width="200">
+                </div>
+                <div class="logo-info">
+                    <p><strong>Tamanho:</strong> 200x200px</p>
+                    <p><strong>Estilo:</strong> Flat design, limpo</p>
+                    <p><strong>Uso:</strong> Botões, cards, elementos menores</p>
+                </div>
+                <a href="/logo-simples.svg" download class="download-btn">⬇️ Download SVG</a>
+            </div>
+
+            <!-- Logo Minimalista -->
+            <div class="logo-card">
+                <h2>Logo Minimalista</h2>
+                <div class="logo-preview">
+                    <img src="/logo-minimalista.svg" alt="Logo Minimalista" width="200">
+                </div>
+                <div class="logo-info">
+                    <p><strong>Tamanho:</strong> 200x200px</p>
+                    <p><strong>Estilo:</strong> Ultra minimalista</p>
+                    <p><strong>Uso:</strong> Impressão, versões monocromáticas</p>
+                </div>
+                <a href="/logo-minimalista.svg" download class="download-btn">⬇️ Download SVG</a>
+            </div>
+
+            <!-- Favicon -->
+            <div class="logo-card">
+                <h2>Favicon</h2>
+                <div class="logo-preview">
+                    <img src="/favicon.svg" alt="Favicon" width="128">
+                </div>
+                <div class="logo-info">
+                    <p><strong>Tamanho:</strong> 32x32px</p>
+                    <p><strong>Estilo:</strong> Otimizado para pequeno</p>
+                    <p><strong>Uso:</strong> Ícone do navegador, PWA</p>
+                </div>
+                <a href="/favicon.svg" download class="download-btn">⬇️ Download SVG</a>
+            </div>
+        </div>
+
+        <!-- Logo Horizontal -->
+        <div class="horizontal-section">
+            <h2>Logo Horizontal</h2>
+            <div class="logo-preview" style="min-height: 120px;">
+                <img src="/logo-horizontal.svg" alt="Logo Horizontal" width="400">
+            </div>
+            <div class="logo-info">
+                <p><strong>Tamanho:</strong> 400x120px</p>
+                <p><strong>Estilo:</strong> Logo + texto</p>
+                <p><strong>Uso:</strong> Header desktop, landing page, apresentações</p>
+            </div>
+            <a href="/logo-horizontal.svg" download class="download-btn">⬇️ Download SVG</a>
+        </div>
+
+        <!-- Teste em diferentes fundos -->
+        <div class="horizontal-section">
+            <h2>Teste em Diferentes Fundos</h2>
+            <div class="backgrounds">
+                <div class="bg-preview bg-light">
+                    <img src="/logo-principal.svg" alt="Logo" width="120">
+                </div>
+                <div class="bg-preview bg-dark">
+                    <img src="/logo-principal.svg" alt="Logo" width="120">
+                </div>
+                <div class="bg-preview bg-color">
+                    <img src="/logo-principal.svg" alt="Logo" width="120">
+                </div>
+            </div>
+        </div>
+
+        <!-- Paleta de Cores -->
+        <div class="color-palette">
+            <h2>🎨 Paleta de Cores</h2>
+            <div class="colors">
+                <div class="color-box">
+                    <div class="color-sample" style="background: #4F46E5;"></div>
+                    <div class="color-name">Primary Blue</div>
+                    <div class="color-code">#4F46E5</div>
+                </div>
+                <div class="color-box">
+                    <div class="color-sample" style="background: #7C3AED;"></div>
+                    <div class="color-name">Primary Indigo</div>
+                    <div class="color-code">#7C3AED</div>
+                </div>
+                <div class="color-box">
+                    <div class="color-sample" style="background: #10B981;"></div>
+                    <div class="color-name">Success Green</div>
+                    <div class="color-code">#10B981</div>
+                </div>
+                <div class="color-box">
+                    <div class="color-sample" style="background: #34D399;"></div>
+                    <div class="color-name">Success Light</div>
+                    <div class="color-code">#34D399</div>
+                </div>
+                <div class="color-box">
+                    <div class="color-sample" style="background: #1F2937;"></div>
+                    <div class="color-name">Text Dark</div>
+                    <div class="color-code">#1F2937</div>
+                </div>
+                <div class="color-box">
+                    <div class="color-sample" style="background: #6B7280;"></div>
+                    <div class="color-name">Text Light</div>
+                    <div class="color-code">#6B7280</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

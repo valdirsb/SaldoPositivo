@@ -3,11 +3,11 @@
 -- Execute este script para criar o banco e todas as tabelas
 
 -- Criar banco de dados
-CREATE DATABASE IF NOT EXISTS plano_despesas
+CREATE DATABASE IF NOT EXISTS saldopositivo
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
-USE plano_despesas;
+USE saldopositivo;
 
 -- Executar migrations
 SOURCE migrations/001_create_users.sql;

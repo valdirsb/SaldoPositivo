@@ -1,6 +1,7 @@
 {
-  "name": "plano-despesas-frontend",
+  "name": "saldopositivo-frontend",
   "version": "1.0.0",
+  "description": "SaldoPositivo - Controle Financeiro Pessoal",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,7 +1,7 @@
 {
-  "name": "plano-despesas-backend",
+  "name": "saldopositivo-backend",
   "version": "1.0.0",
-  "description": "Backend para sistema de controle financeiro pessoal",
+  "description": "SaldoPositivo - Backend para controle financeiro pessoal",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

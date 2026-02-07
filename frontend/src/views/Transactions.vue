@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch, computed } from 'vue';
 import { useTransactionsStore } from '@/stores/transactionsStore';
+import { useCategoriesStore } from '@/stores/categoriesStore';
 import { useAuthStore } from '@/stores/authStore';
 import type { Transaction, TransactionCreateData } from '@/types';
 import MobileHeader from '@/components/ui/MobileHeader.vue';
@@ -12,6 +13,7 @@ import TransactionForm from '@/components/features/TransactionForm.vue';
 import TransactionList from '@/components/features/TransactionList.vue';
 
 const transactionsStore = useTransactionsStore();
+const categoriesStore = useCategoriesStore();
 const authStore = useAuthStore();
 
 const showModal = ref(false);
@@ -19,6 +21,18 @@ const editingTransaction = ref<Transaction | undefined>();
 const error = ref('');
 const selectedMonth = ref(new Date().toISOString().slice(0, 7));
 
+// Estado de expansão dos filtros (mobile)
+const filtersExpanded = ref(false);
+
+// Filtros
+type FilterType = 'all' | 'income' | 'expense';
+type FilterStatus = 'all' | 'paid' | 'pending';
+
+const filterType = ref<FilterType>('all');
+const filterCategory = ref<number | 'all'>('all');
+const filterStatus = ref<FilterStatus>('all');
+
+// Ordenação
 type SortOption = 'date-desc' | 'date-asc' | 'amount-desc' | 'amount-asc';
 const sortBy = ref<SortOption>('date-desc');
 
@@ -29,10 +43,51 @@ const sortOptions = [
   { value: 'amount-asc', label: 'Menor valor' },
 ];
 
-// Transações ordenadas
-const sortedTransactions = computed(() => {
-  const transactions = [...transactionsStore.transactions];
+// Categorias filtradas baseado no tipo selecionado
+const filteredCategories = computed(() => {
+  if (filterType.value === 'all') {
+    return categoriesStore.categories;
+  }
+  return categoriesStore.categories.filter(cat => cat.type === filterType.value);
+});
 
+// Watch para limpar categoria quando tipo mudar e a categoria não estiver mais disponível
+watch(filterType, () => {
+  if (filterCategory.value !== 'all') {
+    const categoryExists = filteredCategories.value.find(cat => cat.id === filterCategory.value);
+    if (!categoryExists) {
+      filterCategory.value = 'all';
+    }
+  }
+});
+
+// Contagem de filtros ativos
+const activeFiltersCount = computed(() => {
+  let count = 0;
+  if (filterType.value !== 'all') count++;
+  if (filterCategory.value !== 'all') count++;
+  if (filterStatus.value !== 'all') count++;
+  return count;
+});
+
+// Transações filtradas e ordenadas
+const filteredAndSortedTransactions = computed(() => {
+  let transactions = [...transactionsStore.transactions];
+
+  // Aplicar filtros
+  if (filterType.value !== 'all') {
+    transactions = transactions.filter(t => t.type === filterType.value);
+  }
+
+  if (filterCategory.value !== 'all') {
+    transactions = transactions.filter(t => t.category_id === filterCategory.value);
+  }
+
+  if (filterStatus.value !== 'all') {
+    transactions = transactions.filter(t => t.status === filterStatus.value);
+  }
+
+  // Aplicar ordenação
   switch (sortBy.value) {
     case 'date-desc':
       return transactions.sort((a, b) =>
@@ -51,8 +106,21 @@ const sortedTransactions = computed(() => {
   }
 });
 
+// Limpar filtros
+const clearFilters = () => {
+  filterType.value = 'all';
+  filterCategory.value = 'all';
+  filterStatus.value = 'all';
+};
+
+// Toggle expansão dos filtros
+const toggleFilters = () => {
+  filtersExpanded.value = !filtersExpanded.value;
+};
+
 onMounted(() => {
   transactionsStore.setMonth(selectedMonth.value);
+  categoriesStore.fetchCategories();
 });
 
 watch(selectedMonth, (newMonth) => {
@@ -237,27 +305,125 @@ const handleLogout = () => {
         @click="openCreateModal"
       />
 
-      <!-- Seletor de ordenação -->
-      <div class="flex items-center gap-3 bg-white rounded-lg shadow p-3">
-        <label for="sort-select" class="text-sm font-medium text-gray-700 flex items-center gap-2">
-          <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
-          </svg>
-          Ordenar por:
-        </label>
-        <select
-          id="sort-select"
-          v-model="sortBy"
-          class="flex-1 md:flex-none md:min-w-[200px] px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white text-gray-900 font-medium cursor-pointer transition-all"
+      <!-- Filtros e Ordenação -->
+      <div class="bg-white rounded-lg shadow p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <button
+            @click="toggleFilters"
+            class="flex items-center gap-2 md:cursor-default md:pointer-events-none flex-1 md:flex-none"
+          >
+            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+            <h3 class="text-sm font-semibold text-gray-700">
+              Filtros e Ordenação
+            </h3>
+            <!-- Badge de contagem (apenas mobile quando há filtros) -->
+            <span
+              v-if="activeFiltersCount > 0 && !filtersExpanded"
+              class="md:hidden bg-primary-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center"
+            >
+              {{ activeFiltersCount }}
+            </span>
+            <!-- Ícone de expansão (apenas mobile) -->
+            <svg
+              class="w-5 h-5 text-gray-500 transition-transform md:hidden ml-auto"
+              :class="{ 'rotate-180': filtersExpanded }"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <button
+            v-if="filterType !== 'all' || filterCategory !== 'all' || filterStatus !== 'all'"
+            @click="clearFilters"
+            class="text-xs text-primary-600 hover:text-primary-700 font-medium whitespace-nowrap"
+          >
+            Limpar filtros
+          </button>
+        </div>
+
+        <!-- Campos de filtro (ocultos no mobile quando minimizado) -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3"
+          :class="{ 'hidden md:grid': !filtersExpanded }"
         >
-          <option v-for="option in sortOptions" :key="option.value" :value="option.value">
-            {{ option.label }}
-          </option>
-        </select>
+          <!-- Filtro por Tipo -->
+          <div>
+            <label for="filter-type" class="block text-xs font-medium text-gray-600 mb-1">
+              Tipo
+            </label>
+            <select
+              id="filter-type"
+              v-model="filterType"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white text-gray-900 text-sm cursor-pointer transition-all"
+            >
+              <option value="all">Todos</option>
+              <option value="income">Receitas</option>
+              <option value="expense">Despesas</option>
+            </select>
+          </div>
+
+          <!-- Filtro por Categoria -->
+          <div>
+            <label for="filter-category" class="block text-xs font-medium text-gray-600 mb-1">
+              Categoria
+            </label>
+            <select
+              id="filter-category"
+              v-model="filterCategory"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white text-gray-900 text-sm cursor-pointer transition-all"
+            >
+              <option value="all">Todas</option>
+              <option v-for="category in filteredCategories" :key="category.id" :value="category.id">
+                {{ category.name }} ({{ category.type === 'income' ? 'Receita' : 'Despesa' }})
+              </option>
+            </select>
+          </div>
+
+          <!-- Filtro por Status -->
+          <div>
+            <label for="filter-status" class="block text-xs font-medium text-gray-600 mb-1">
+              Status
+            </label>
+            <select
+              id="filter-status"
+              v-model="filterStatus"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white text-gray-900 text-sm cursor-pointer transition-all"
+            >
+              <option value="all">Todos</option>
+              <option value="paid">Pagos</option>
+              <option value="pending">Pendentes</option>
+            </select>
+          </div>
+
+          <!-- Ordenação -->
+          <div>
+            <label for="sort-select" class="block text-xs font-medium text-gray-600 mb-1">
+              Ordenar por
+            </label>
+            <select
+              id="sort-select"
+              v-model="sortBy"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white text-gray-900 text-sm cursor-pointer transition-all"
+            >
+              <option v-for="option in sortOptions" :key="option.value" :value="option.value">
+                {{ option.label }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Contador de resultados -->
+        <div class="text-xs text-gray-500 pt-2 border-t border-gray-200">
+          Mostrando {{ filteredAndSortedTransactions.length }} de {{ transactionsStore.transactions.length }} transação(ões)
+        </div>
       </div>
 
       <TransactionList
-        :transactions="sortedTransactions"
+        :transactions="filteredAndSortedTransactions"
         :loading="transactionsStore.loading"
         @edit="openEditModal"
         @delete="handleDelete"

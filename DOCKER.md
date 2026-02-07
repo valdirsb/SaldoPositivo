@@ -27,22 +27,22 @@ docker exec -it mysql_container mysql -u root -p
 Vai pedir a senha. Depois, execute:
 
 ```sql
-CREATE DATABASE plano_despesas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE saldopositivo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 exit
 ```
 
 ### 3. Executar migrations
 
 ```bash
-# Da raiz do projeto plano_despesas, execute:
+# Da raiz do projeto saldopositivo, execute:
 
-docker exec -i mysql_container mysql -u root -p plano_despesas < database/migrations/001_create_users.sql
+docker exec -i mysql_container mysql -u root -p saldopositivo < database/migrations/001_create_users.sql
 
-docker exec -i mysql_container mysql -u root -p plano_despesas < database/migrations/002_create_categories.sql
+docker exec -i mysql_container mysql -u root -p saldopositivo < database/migrations/002_create_categories.sql
 
-docker exec -i mysql_container mysql -u root -p plano_despesas < database/migrations/003_create_transactions.sql
+docker exec -i mysql_container mysql -u root -p saldopositivo < database/migrations/003_create_transactions.sql
 
-docker exec -i mysql_container mysql -u root -p plano_despesas < database/migrations/004_create_recurring_templates.sql
+docker exec -i mysql_container mysql -u root -p saldopositivo < database/migrations/004_create_recurring_templates.sql
 ```
 
 Vai pedir senha em cada comando.
@@ -56,7 +56,7 @@ DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=sua_senha_do_mysql
-DB_NAME=plano_despesas
+DB_NAME=saldopositivo
 ```
 
 **Importante**: Como o backend roda localmente (não em Docker), use `localhost` como host.
@@ -66,7 +66,7 @@ DB_NAME=plano_despesas
 ### Verificar tabelas criadas
 
 ```bash
-docker exec -it mysql_container mysql -u root -p plano_despesas -e "SHOW TABLES;"
+docker exec -it mysql_container mysql -u root -p saldopositivo -e "SHOW TABLES;"
 ```
 
 Deve mostrar:
@@ -78,7 +78,7 @@ Deve mostrar:
 ### Verificar estrutura de uma tabela
 
 ```bash
-docker exec -it mysql_container mysql -u root -p plano_despesas -e "DESCRIBE users;"
+docker exec -it mysql_container mysql -u root -p saldopositivo -e "DESCRIBE users;"
 ```
 
 ### Acessar MySQL interativo
@@ -113,11 +113,11 @@ docker ps -a | grep mysql
 docker start mysql_container
 ```
 
-### Erro: "Unknown database 'plano_despesas'"
+### Erro: "Unknown database 'saldopositivo'"
 
 O banco não foi criado. Execute:
 ```bash
-docker exec -it mysql_container mysql -u root -p -e "CREATE DATABASE plano_despesas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+docker exec -it mysql_container mysql -u root -p -e "CREATE DATABASE saldopositivo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 ```
 
 ### Erro: "Access denied for user 'root'"
@@ -165,29 +165,29 @@ docker logs -f mysql_container
 
 ```bash
 # Criar backup
-docker exec mysql_container mysqldump -u root -p plano_despesas > backup_$(date +%Y%m%d).sql
+docker exec mysql_container mysqldump -u root -p saldopositivo > backup_$(date +%Y%m%d).sql
 
 # Restaurar backup
-docker exec -i mysql_container mysql -u root -p plano_despesas < backup_20260131.sql
+docker exec -i mysql_container mysql -u root -p saldopositivo < backup_20260131.sql
 ```
 
 ### Executar queries diretas
 
 ```bash
 # Query única
-docker exec -i mysql_container mysql -u root -p plano_despesas -e "SELECT COUNT(*) FROM transactions;"
+docker exec -i mysql_container mysql -u root -p saldopositivo -e "SELECT COUNT(*) FROM transactions;"
 
 # Query de um arquivo
-docker exec -i mysql_container mysql -u root -p plano_despesas < queries.sql
+docker exec -i mysql_container mysql -u root -p saldopositivo < queries.sql
 ```
 
 ### Resetar banco (CUIDADO!)
 
 ```bash
-docker exec -it mysql_container mysql -u root -p -e "DROP DATABASE IF EXISTS plano_despesas;"
+docker exec -it mysql_container mysql -u root -p -e "DROP DATABASE IF EXISTS saldopositivo;"
 
 # Depois, recrie
-docker exec -it mysql_container mysql -u root -p -e "CREATE DATABASE plano_despesas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+docker exec -it mysql_container mysql -u root -p -e "CREATE DATABASE saldopositivo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 # Execute migrations novamente
 ```
@@ -204,7 +204,7 @@ services:
     image: mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: plano_despesas
+      MYSQL_DATABASE: saldopositivo
     ports:
       - "3306:3306"
     volumes:

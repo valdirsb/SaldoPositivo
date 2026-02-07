@@ -1,6 +1,20 @@
-# Plano de Despesas 💰
+# SaldoPositivo ➕💰
 
 Sistema web completo para controle financeiro pessoal, permitindo gerenciar receitas, despesas, categorias e transações recorrentes com visualizações mensais e gráficos.
+
+## 🎨 Identidade Visual
+
+O **SaldoPositivo** possui uma identidade visual moderna e profissional:
+
+- 🎯 **5 variações de logo** em formato SVG (vetorial, escalável)
+- 🎨 **Paleta de cores** azul/índigo + verde (confiança + crescimento)
+- 📱 **Otimizado para PWA** com favicon personalizado
+- 🖼️ **Preview interativo** dos logos disponível
+
+Para visualizar todos os logos, inicie o frontend e acesse:
+👉 `http://localhost:5173/logos-preview.html`
+
+Documentação completa: [LOGO_GUIDE.md](LOGO_GUIDE.md)
 
 ## 🚀 Tecnologias
 
@@ -91,7 +105,7 @@ Para mais detalhes, veja:
 
 ```bash
 git clone <url-do-repositorio>
-cd plano_despesas
+cd saldopositivo
 ```
 
 ### 2. Configurar o banco de dados
@@ -107,16 +121,16 @@ docker exec -it <nome-do-container> mysql -u root -p
 ```
 
 ```sql
-CREATE DATABASE plano_despesas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE saldopositivo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 exit
 ```
 
 ```bash
 # Executar migrations
-docker exec -i <nome-do-container> mysql -u root -p plano_despesas < database/migrations/001_create_users.sql
-docker exec -i <nome-do-container> mysql -u root -p plano_despesas < database/migrations/002_create_categories.sql
-docker exec -i <nome-do-container> mysql -u root -p plano_despesas < database/migrations/003_create_transactions.sql
-docker exec -i <nome-do-container> mysql -u root -p plano_despesas < database/migrations/004_create_recurring_templates.sql
+docker exec -i <nome-do-container> mysql -u root -p saldopositivo < database/migrations/001_create_users.sql
+docker exec -i <nome-do-container> mysql -u root -p saldopositivo < database/migrations/002_create_categories.sql
+docker exec -i <nome-do-container> mysql -u root -p saldopositivo < database/migrations/003_create_transactions.sql
+docker exec -i <nome-do-container> mysql -u root -p saldopositivo < database/migrations/004_create_recurring_templates.sql
 ```
 
 **Dica**: Para descobrir o nome do container: `docker ps`
@@ -132,8 +146,8 @@ mysql -u root -p
 ```
 
 ```sql
-CREATE DATABASE plano_despesas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE plano_despesas;
+CREATE DATABASE saldopositivo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE saldopositivo;
 SOURCE database/migrations/001_create_users.sql;
 SOURCE database/migrations/002_create_categories.sql;
 SOURCE database/migrations/003_create_transactions.sql;
@@ -168,7 +182,7 @@ DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=sua_senha_aqui
-DB_NAME=plano_despesas
+DB_NAME=saldopositivo
 
 JWT_SECRET=sua_chave_secreta_aqui_mude_em_producao
 JWT_EXPIRES_IN=7d
@@ -206,7 +220,7 @@ Acesse: `http://localhost:5173`
 ## 📚 Estrutura do Projeto
 
 ```
-plano_despesas/
+saldopositivo/
 ├── backend/
 │   ├── src/
 │   │   ├── config/          # Configurações (DB, JWT)

@@ -17,16 +17,16 @@ docker exec -it <nome-do-container> mysql -u root -p
 ```
 
 ```sql
-CREATE DATABASE plano_despesas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE saldopositivo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 exit
 ```
 
 ```bash
 # Executar migrations
-docker exec -i <nome-do-container> mysql -u root -p plano_despesas < database/migrations/001_create_users.sql
-docker exec -i <nome-do-container> mysql -u root -p plano_despesas < database/migrations/002_create_categories.sql
-docker exec -i <nome-do-container> mysql -u root -p plano_despesas < database/migrations/003_create_transactions.sql
-docker exec -i <nome-do-container> mysql -u root -p plano_despesas < database/migrations/004_create_recurring_templates.sql
+docker exec -i <nome-do-container> mysql -u root -p saldopositivo < database/migrations/001_create_users.sql
+docker exec -i <nome-do-container> mysql -u root -p saldopositivo < database/migrations/002_create_categories.sql
+docker exec -i <nome-do-container> mysql -u root -p saldopositivo < database/migrations/003_create_transactions.sql
+docker exec -i <nome-do-container> mysql -u root -p saldopositivo < database/migrations/004_create_recurring_templates.sql
 ```
 
 #### Se usar MySQL local:
@@ -40,15 +40,15 @@ mysql -u root -p
 ```
 
 ```sql
-CREATE DATABASE plano_despesas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE saldopositivo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 exit
 ```
 
 ```bash
-mysql -u root -p plano_despesas < database/migrations/001_create_users.sql
-mysql -u root -p plano_despesas < database/migrations/002_create_categories.sql
-mysql -u root -p plano_despesas < database/migrations/003_create_transactions.sql
-mysql -u root -p plano_despesas < database/migrations/004_create_recurring_templates.sql
+mysql -u root -p saldopositivo < database/migrations/001_create_users.sql
+mysql -u root -p saldopositivo < database/migrations/002_create_categories.sql
+mysql -u root -p saldopositivo < database/migrations/003_create_transactions.sql
+mysql -u root -p saldopositivo < database/migrations/004_create_recurring_templates.sql
 ```
 
 ### 2. Backend (2 minutos)
@@ -68,7 +68,7 @@ DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=sua_senha_aqui
-DB_NAME=plano_despesas
+DB_NAME=saldopositivo
 
 JWT_SECRET=$(openssl rand -base64 32)
 JWT_EXPIRES_IN=7d
@@ -112,10 +112,10 @@ Acesse `http://localhost:5173` e:
 curl http://localhost:3000/health
 
 # Testar banco (Docker)
-docker exec -it <nome-do-container> mysql -u root -p plano_despesas -e "SHOW TABLES;"
+docker exec -it <nome-do-container> mysql -u root -p saldopositivo -e "SHOW TABLES;"
 
 # Testar banco (local)
-mysql -u root -p plano_despesas -e "SHOW TABLES;"
+mysql -u root -p saldopositivo -e "SHOW TABLES;"
 ```
 
 ### Reiniciar tudo
@@ -133,7 +133,7 @@ cd frontend && npm run dev
 ### Resetar banco de dados (CUIDADO!)
 
 ```bash
-mysql -u root -p -e "DROP DATABASE plano_despesas;"
+mysql -u root -p -e "DROP DATABASE saldopositivo;"
 mysql -u root -p < database/setup.sql
 ```
 

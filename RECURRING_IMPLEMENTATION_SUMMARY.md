@@ -163,7 +163,7 @@ Authorization: Bearer {token}
 ### 1. Aplicar Migration
 ```bash
 cat database/migrations/005_add_day_of_month_to_recurring.sql | \
-  docker exec -i vs_mysql_db mysql -u root -p123456 plano_despesas
+  docker exec -i vs_mysql_db mysql -u root -p123456 saldopositivo
 ```
 
 ### 2. Criar Template
