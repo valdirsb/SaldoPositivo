@@ -4,7 +4,7 @@ import { createError } from './errorHandler';
 
 const authService = new AuthService();
 
-export const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
+export const authMiddleware = (req: Request, _res: Response, next: NextFunction) => {
   try {
     const authHeader = req.headers.authorization;
 

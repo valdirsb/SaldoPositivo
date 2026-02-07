@@ -95,7 +95,7 @@ export const generateFutureTransactions = async (req: Request, res: Response, ne
   }
 };
 
-export const processAllTemplates = async (req: Request, res: Response, next: NextFunction) => {
+export const processAllTemplates = async (_req: Request, res: Response, next: NextFunction) => {
   try {
     const result = await service.processAllActiveTemplates();
     res.json({

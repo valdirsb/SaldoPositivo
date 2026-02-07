@@ -1,6 +1,5 @@
 import pool from '../config/database';
 import {
-  Transaction,
   TransactionCreateDTO,
   TransactionUpdateDTO,
   TransactionWithCategory,

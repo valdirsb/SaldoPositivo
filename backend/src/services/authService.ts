@@ -1,11 +1,11 @@
 import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
-import { UserRepository } from '../repositories/userRepository';
-import { CategoriesService } from './categoriesService';
-import { UserCreateDTO, UserResponseDTO } from '../models/User';
+import jwt, { SignOptions } from 'jsonwebtoken';
 import { jwtConfig } from '../config/jwt';
 import { createError } from '../middlewares/errorHandler';
+import { UserCreateDTO, UserResponseDTO } from '../models/User';
+import { UserRepository } from '../repositories/userRepository';
 import { isValidEmail, isValidPassword } from '../utils/validators';
+import { CategoriesService } from './categoriesService';
 
 export class AuthService {
   private userRepository: UserRepository;
@@ -111,7 +111,7 @@ export class AuthService {
   }
 
   private generateToken(userId: number): string {
-    return jwt.sign({ userId }, jwtConfig.secret, { expiresIn: jwtConfig.expiresIn });
+    return jwt.sign({ userId }, jwtConfig.secret, { expiresIn: jwtConfig.expiresIn } as SignOptions);
   }
 
   verifyToken(token: string): { userId: number } {
