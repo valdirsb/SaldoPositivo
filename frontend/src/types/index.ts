@@ -86,6 +86,7 @@ export interface RecurringTemplateCreateData {
   day_of_month?: number;
   start_date: string;
   end_date?: string;
+  is_active?: boolean;
 }
 
 export interface MonthlySummary {
@@ -99,6 +100,7 @@ export interface MonthlySummary {
   transactionsByCategory: {
     categoryName: string;
     categoryColor: string;
+    type: string;
     total: number;
   }[];
 }

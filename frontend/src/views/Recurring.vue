@@ -2,7 +2,6 @@
 import { ref, onMounted, computed } from 'vue';
 import { useRecurringStore } from '@/stores/recurringStore';
 import { useCategoriesStore } from '@/stores/categoriesStore';
-import { useAuthStore } from '@/stores/authStore';
 import type { RecurringTemplate, RecurringTemplateCreateData, RecurringFrequency, TransactionType } from '@/types';
 import MobileHeader from '@/components/ui/MobileHeader.vue';
 import DesktopHeader from '@/components/ui/DesktopHeader.vue';
@@ -11,7 +10,6 @@ import Modal from '@/components/ui/Modal.vue';
 
 const recurringStore = useRecurringStore();
 const categoriesStore = useCategoriesStore();
-const authStore = useAuthStore();
 
 const showModal = ref(false);
 const editingTemplate = ref<RecurringTemplate | undefined>();
@@ -157,10 +155,6 @@ const formatCurrency = (value: number) => {
     style: 'currency',
     currency: 'BRL',
   }).format(value);
-};
-
-const handleLogout = () => {
-  authStore.logout();
 };
 </script>
 

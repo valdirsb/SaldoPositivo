@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
+import { useRoute } from 'vue-router';
 import { useAuthStore } from '@/stores/authStore';
 
 interface Props {
@@ -9,11 +9,10 @@ interface Props {
   showBreadcrumb?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   showBreadcrumb: true,
 });
 
-const router = useRouter();
 const route = useRoute();
 const authStore = useAuthStore();
 const showDropdown = ref(false);
@@ -54,10 +53,6 @@ const toggleDropdown = () => {
 const handleLogout = () => {
   showDropdown.value = false;
   authStore.logout();
-};
-
-const navigateTo = (path: string) => {
-  router.push(path);
 };
 </script>
 

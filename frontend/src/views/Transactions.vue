@@ -2,7 +2,6 @@
 import { ref, onMounted, watch, computed } from 'vue';
 import { useTransactionsStore } from '@/stores/transactionsStore';
 import { useCategoriesStore } from '@/stores/categoriesStore';
-import { useAuthStore } from '@/stores/authStore';
 import type { Transaction, TransactionCreateData } from '@/types';
 import MobileHeader from '@/components/ui/MobileHeader.vue';
 import DesktopHeader from '@/components/ui/DesktopHeader.vue';
@@ -14,7 +13,6 @@ import TransactionList from '@/components/features/TransactionList.vue';
 
 const transactionsStore = useTransactionsStore();
 const categoriesStore = useCategoriesStore();
-const authStore = useAuthStore();
 
 const showModal = ref(false);
 const editingTransaction = ref<Transaction | undefined>();
@@ -185,10 +183,6 @@ const formatCurrency = (value: number) => {
     style: 'currency',
     currency: 'BRL',
   }).format(value);
-};
-
-const handleLogout = () => {
-  authStore.logout();
 };
 </script>
 

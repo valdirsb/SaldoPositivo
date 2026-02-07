@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Conexão API</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #4F46E5;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 6px;
+            border-left: 4px solid #4F46E5;
+        }
+        button {
+            background: #4F46E5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #4338CA;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .success {
+            background: #D1FAE5;
+            border: 1px solid #10B981;
+            color: #065F46;
+        }
+        .error {
+            background: #FEE2E2;
+            border: 1px solid #EF4444;
+            color: #991B1B;
+        }
+        .info {
+            background: #DBEAFE;
+            border: 1px solid #3B82F6;
+            color: #1E40AF;
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4F46E5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .api-url {
+            font-weight: bold;
+            color: #4F46E5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔌 Teste de Conexão API</h1>
+        <p class="subtitle">Teste a conexão entre o frontend e o backend</p>
+
+        <div class="test-section">
+            <h3>Configuração Atual</h3>
+            <p>URL da API: <span class="api-url" id="apiUrl">Carregando...</span></p>
+            <button onclick="detectApiUrl()">🔍 Detectar URL da API</button>
+        </div>
+
+        <div class="test-section">
+            <h3>1. Teste de Health Check</h3>
+            <p>Verifica se o backend está online e respondendo</p>
+            <button onclick="testHealth()">▶️ Testar Health Check</button>
+            <div id="healthResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. Teste de CORS</h3>
+            <p>Verifica se o CORS está configurado corretamente</p>
+            <button onclick="testCors()">▶️ Testar CORS</button>
+            <div id="corsResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. Teste de Autenticação</h3>
+            <p>Testa o endpoint de login (sem credenciais válidas)</p>
+            <button onclick="testAuth()">▶️ Testar Autenticação</button>
+            <div id="authResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. Teste Completo</h3>
+            <p>Executa todos os testes em sequência</p>
+            <button onclick="runAllTests()">▶️ Executar Todos os Testes</button>
+            <div id="allTestsResult"></div>
+        </div>
+    </div>
+
+    <script>
+        // URLs para teste
+        const API_URLS = {
+            remote: 'https://sp-api.tgoo.eu/api',
+            local: 'http://localhost:3000/api'
+        };
+
+        let currentApiUrl = API_URLS.remote;
+
+        function detectApiUrl() {
+            // Tenta detectar a URL da API das variáveis de ambiente do Vite
+            const viteApiUrl = import.meta?.env?.VITE_API_URL;
+
+            if (viteApiUrl) {
+                currentApiUrl = viteApiUrl;
+                document.getElementById('apiUrl').textContent = currentApiUrl;
+                showResult('apiUrl', `URL detectada: ${currentApiUrl}`, 'success');
+            } else {
+                // Permite escolher manualmente
+                const choice = confirm('Não foi possível detectar a URL automaticamente.\n\nClique OK para testar o servidor REMOTO (https://sp-api.tgoo.eu)\nClique CANCELAR para testar o servidor LOCAL (localhost:3000)');
+                currentApiUrl = choice ? API_URLS.remote : API_URLS.local;
+                document.getElementById('apiUrl').textContent = currentApiUrl;
+            }
+        }
+
+        function showLoading(elementId) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = '<div class="result info">Testando...<span class="loading"></span></div>';
+        }
+
+        function showResult(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+
+        async function testHealth() {
+            showLoading('healthResult');
+
+            try {
+                const response = await fetch(`${currentApiUrl.replace('/api', '')}/health`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult('healthResult',
+                        `✅ Backend está ONLINE!\n\nStatus: ${response.status}\nResposta: ${JSON.stringify(data, null, 2)}`,
+                        'success'
+                    );
+                } else {
+                    showResult('healthResult',
+                        `⚠️ Backend respondeu mas com erro\n\nStatus: ${response.status}\nResposta: ${JSON.stringify(data, null, 2)}`,
+                        'error'
+                    );
+                }
+            } catch (error) {
+                showResult('healthResult',
+                    `❌ Erro ao conectar ao backend\n\nErro: ${error.message}\n\nPossíveis causas:\n- Backend não está rodando\n- URL incorreta\n- Problema de rede/firewall`,
+                    'error'
+                );
+            }
+        }
+
+        async function testCors() {
+            showLoading('corsResult');
+
+            try {
+                const response = await fetch(`${currentApiUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'teste@teste.com',
+                        password: 'teste123'
+                    })
+                });
+
+                // Se chegou aqui, CORS está OK (mesmo que o login falhe)
+                const data = await response.json();
+
+                showResult('corsResult',
+                    `✅ CORS está configurado corretamente!\n\nO backend permitiu a requisição do frontend.\n\nStatus: ${response.status}\nResposta: ${JSON.stringify(data, null, 2)}`,
+                    'success'
+                );
+            } catch (error) {
+                if (error.message.includes('CORS')) {
+                    showResult('corsResult',
+                        `❌ Erro de CORS!\n\nErro: ${error.message}\n\nSolução:\nAdicione o domínio do frontend ao CORS_ORIGIN no backend:\n\nCORS_ORIGIN=${window.location.origin}`,
+                        'error'
+                    );
+                } else {
+                    showResult('corsResult',
+                        `⚠️ Erro ao testar CORS\n\nErro: ${error.message}\n\nNão foi possível determinar se é um problema de CORS ou conexão.`,
+                        'error'
+                    );
+                }
+            }
+        }
+
+        async function testAuth() {
+            showLoading('authResult');
+
+            try {
+                const response = await fetch(`${currentApiUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'teste@teste.com',
+                        password: 'teste123'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401 || response.status === 400) {
+                    showResult('authResult',
+                        `✅ Endpoint de autenticação está funcionando!\n\nO erro 401/400 é esperado (credenciais inválidas).\n\nStatus: ${response.status}\nResposta: ${JSON.stringify(data, null, 2)}`,
+                        'success'
+                    );
+                } else if (response.ok) {
+                    showResult('authResult',
+                        `✅ Login bem-sucedido!\n\nStatus: ${response.status}\nResposta: ${JSON.stringify(data, null, 2)}`,
+                        'success'
+                    );
+                } else {
+                    showResult('authResult',
+                        `⚠️ Resposta inesperada\n\nStatus: ${response.status}\nResposta: ${JSON.stringify(data, null, 2)}`,
+                        'error'
+                    );
+                }
+            } catch (error) {
+                showResult('authResult',
+                    `❌ Erro ao testar autenticação\n\nErro: ${error.message}`,
+                    'error'
+                );
+            }
+        }
+
+        async function runAllTests() {
+            showLoading('allTestsResult');
+
+            const results = [];
+
+            // Teste 1: Health Check
+            try {
+                const response = await fetch(`${currentApiUrl.replace('/api', '')}/health`);
+                const data = await response.json();
+                results.push(`✅ Health Check: OK (${response.status})`);
+            } catch (error) {
+                results.push(`❌ Health Check: FALHOU (${error.message})`);
+            }
+
+            // Teste 2: CORS
+            try {
+                const response = await fetch(`${currentApiUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: 'teste@teste.com', password: 'teste123' })
+                });
+                results.push(`✅ CORS: OK (requisição permitida)`);
+            } catch (error) {
+                if (error.message.includes('CORS')) {
+                    results.push(`❌ CORS: FALHOU (${error.message})`);
+                } else {
+                    results.push(`⚠️ CORS: Não foi possível determinar`);
+                }
+            }
+
+            // Teste 3: Autenticação
+            try {
+                const response = await fetch(`${currentApiUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: 'teste@teste.com', password: 'teste123' })
+                });
+                results.push(`✅ Autenticação: Endpoint funcionando (${response.status})`);
+            } catch (error) {
+                results.push(`❌ Autenticação: FALHOU (${error.message})`);
+            }
+
+            const allPassed = results.every(r => r.startsWith('✅'));
+            const resultType = allPassed ? 'success' : 'error';
+
+            showResult('allTestsResult',
+                `Resultados dos Testes:\n\n${results.join('\n')}\n\n${allPassed ? '🎉 Todos os testes passaram!' : '⚠️ Alguns testes falharam. Verifique a configuração.'}`,
+                resultType
+            );
+        }
+
+        // Detectar URL automaticamente ao carregar
+        window.addEventListener('load', detectApiUrl);
+    </script>
+</body>
+</html>

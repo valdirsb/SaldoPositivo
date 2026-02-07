@@ -28,7 +28,7 @@ export function usePWA() {
     offlineReady,
     updateServiceWorker,
   } = useRegisterSW({
-    onRegistered(registration) {
+    onRegistered(registration: ServiceWorkerRegistration | undefined) {
       console.log('✅ Service Worker registrado');
 
       // Verificar atualizações a cada 60 minutos
@@ -38,7 +38,7 @@ export function usePWA() {
         }, 60 * 60 * 1000);
       }
     },
-    onRegisterError(error) {
+    onRegisterError(error: Error) {
       console.error('❌ Erro ao registrar Service Worker:', error);
     },
   });

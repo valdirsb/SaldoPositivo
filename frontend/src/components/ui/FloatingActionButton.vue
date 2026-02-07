@@ -8,9 +8,7 @@ interface Emits {
   (e: 'click'): void;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  icon: 'plus',
-});
+const { icon = 'plus' } = defineProps<Props>();
 
 const emit = defineEmits<Emits>();
 

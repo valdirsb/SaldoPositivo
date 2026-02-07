@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue';
-import { useRouter } from 'vue-router';
 import { useTransactionsStore } from '@/stores/transactionsStore';
 import { useAuthStore } from '@/stores/authStore';
 import MobileHeader from '@/components/ui/MobileHeader.vue';
@@ -9,7 +8,6 @@ import MonthSelector from '@/components/ui/MonthSelector.vue';
 import BalanceCard from '@/components/ui/BalanceCard.vue';
 import CategoryChart from '@/components/features/CategoryChart.vue';
 
-const router = useRouter();
 const transactionsStore = useTransactionsStore();
 const authStore = useAuthStore();
 
@@ -43,10 +41,6 @@ onMounted(() => {
 watch(selectedMonth, (newMonth) => {
   transactionsStore.setMonth(newMonth);
 });
-
-const handleLogout = () => {
-  authStore.logout();
-};
 </script>
 
 <template>
